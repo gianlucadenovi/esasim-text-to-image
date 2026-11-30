@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Your images: see, keep, delete (ws-your-images-see-keep-delete) · version 1 · view, JavaScript: function render(ctx)
+// Your images: see, keep, delete (ws-your-images-see-keep-delete) · version 2 · view, JavaScript: function render(ctx)
 // Every image the runs made, newest first and kept across runs: large view with arrows, details, download, Save all, trash with Undo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -209,9 +209,10 @@ function render(ctx) {
     var active = ctx.run && ctx.run.active;
     if (!active) return null;
     var mine = order.filter(function (it) { return it.run === runId() && src(it); }).length;
-    if (gen.of && mine >= gen.of) return null;
+    if (gen.of && Math.max(mine, gen.made) >= gen.of) return null;
     if (!ph) { ph = document.createElement('div'); ph.className = 'ig-card ig-ph'; ph.innerHTML = '<div class="ig-pic"><b></b><small></small><div class="ig-pp"><div></div></div></div><div class="ig-bar"><span class="ig-meta"></span></div>'; }
-    var k = mine + 1, s = gen.step, pct = 0, sub;
+    var s = gen.step, k = Math.max(mine + 1, gen.made + 1, s && +s.image || 0), pct = 0, sub;
+    if (gen.of) k = Math.min(k, gen.of);
     if (s && +s.image === k && s.steps) { pct = 100 * s.step / s.steps; sub = 'step ' + s.step + ' of ' + s.steps; }
     else if (gen.dl && gen.dl.of_gb && gen.dl.gb < gen.dl.of_gb) { pct = 100 * gen.dl.gb / gen.dl.of_gb; sub = 'downloading the model: ' + gen.dl.gb + ' of ' + gen.dl.of_gb + ' GB'; }
     else sub = ctx.run.note ? String(ctx.run.note) : 'it appears here as soon as it is made';

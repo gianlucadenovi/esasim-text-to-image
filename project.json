@@ -14,7 +14,7 @@
         {
             "name": "1 · Image Studio",
             "file": "blueprints/1-image-studio.json",
-            "published_version": 8,
+            "published_version": 9,
             "nodes": 3
         },
         {
@@ -38,7 +38,7 @@
         },
         {
             "id": "ws-your-images-see-keep-delete",
-            "version": 1,
+            "version": 2,
             "name": "Your images: see, keep, delete"
         }
     ]
