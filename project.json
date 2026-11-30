@@ -14,7 +14,7 @@
         {
             "name": "1 · Image Studio",
             "file": "blueprints/1-image-studio.json",
-            "published_version": 7,
+            "published_version": 8,
             "nodes": 3
         },
         {
@@ -33,7 +33,7 @@
     "blocks": [
         {
             "id": "ws-image-studio",
-            "version": 1,
+            "version": 2,
             "name": "Image Studio"
         },
         {

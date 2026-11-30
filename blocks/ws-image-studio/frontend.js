@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Image Studio (ws-image-studio) · version 1 · view, JavaScript: function render(ctx)
+// Image Studio (ws-image-studio) · version 2 · view, JavaScript: function render(ctx)
 // Three steps to a set of images (subject, style, how many and what shape), a gear for the model, a run screen with rings around the logo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -119,7 +119,12 @@ function render(ctx) {
     + '.is-tog{display:inline-flex;align-items:center;gap:7px;font:600 12px ' + FONT + ';color:#3a3e63;text-transform:none;letter-spacing:0;cursor:pointer}.is-tog input{accent-color:#2f55ff}'
     + '.is-seg{display:inline-flex;flex-wrap:wrap;background:#eceef8;border-radius:12px;padding:3px;gap:3px}.is-seg button{border:0;background:transparent;border-radius:9px;padding:7px 13px;font:600 12.5px ' + FONT + ';color:#454a70;cursor:pointer}'
     + '.is-seg button.on{background:#fff;color:#12142a;box-shadow:0 1px 4px rgba(0,0,40,.18)}.is-seg button small{display:block;font-weight:500;font-size:10.5px;color:#777b99}'
-    + '.is-shape{display:inline-block;border:2px solid currentColor;border-radius:3px;margin:0 auto 4px;opacity:.75}'
+    + '.is-shbox{display:flex;align-items:center;justify-content:center;height:22px;margin-bottom:4px}.is-shape{display:block;border:2px solid currentColor;border-radius:3px;opacity:.75}'
+    + '.is-seg.is-even{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;max-width:640px}'
+    + '.is-seg.is-even button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:7px 6px}'
+    + '.is-seg.is-even button small{font-size:10px;line-height:1.3;margin-top:1px}'
+    + '.is-stack{display:flex;flex-direction:column;gap:14px}'
+    + '.is-nav .is-hint-w{align-self:center;padding:9px 14px}'
     + '.is-row{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-start}'
     + '.is-f{display:flex;flex-direction:column;gap:6px}.is-f>span{font-size:11.5px;font-weight:700;color:#585c7e}'
     + '.is input[type=number],.is input[type=text]{padding:8px 10px;border-radius:10px;border:1px solid #d6d9ea;background:#fff;color:#12142a;font:inherit}'
@@ -178,9 +183,9 @@ function render(ctx) {
     // step 3
     + '<section class="is-page" data-p="3"><div class="is-hero"><div class="is-kicker">Step 3 &middot; the set</div><h1 class="is-q">How many, what shape?</h1>'
     + '<div class="is-qs">Each image starts from its own seed: more images, more versions of the same idea to choose from.</div></div>'
-    + '<div class="is-bottom"><div class="is-glass is-card"><div class="is-row">'
-    + '<div class="is-f"><span>Images</span><div class="is-seg" data-o="cnt"></div></div>'
-    + '<div class="is-f"><span>Shape</span><div class="is-seg" data-o="shape"></div></div></div>'
+    + '<div class="is-bottom"><div class="is-glass is-card"><div class="is-stack">'
+    + '<div class="is-f"><span>Images</span><div class="is-seg is-even" style="--n:6" data-o="cnt"></div></div>'
+    + '<div class="is-f"><span>Shape</span><div class="is-seg is-even" style="--n:4" data-o="shape"></div></div></div>'
     + '<div class="is-hint" data-o="cuthint"></div></div>'
     + '<div class="is-msg" data-o="msg" style="display:none"></div>'
     + '<div class="is-nav"><button class="is-back" data-back="2">' + BACK + 'Back</button><span class="is-hint-w" data-o="sum"></span>'
@@ -294,7 +299,7 @@ function render(ctx) {
   o('go2').onclick = function () { show(3); };
 
   // ---------- step 3: how many, what shape
-  function shapeIcon(w, h) { var k = 18 / Math.max(w, h); return '<span class="is-shape" style="width:' + Math.round(w * k) + 'px;height:' + Math.round(h * k) + 'px"></span><br>'; }
+  function shapeIcon(w, h) { var k = 18 / Math.max(w, h); return '<span class="is-shbox"><span class="is-shape" style="width:' + Math.round(w * k) + 'px;height:' + Math.round(h * k) + 'px"></span></span>'; }
   function drawCut() {
     seg(o('cnt'), COUNTS.map(function (k) { return [k, String(k)]; }), st.count, function (v) { st.count = v; persist(); drawCut(); });
     seg(o('shape'), SHAPES.map(function (s) { return [s[0], s[0], s[3] + ' ' + DOT + ' ' + s[1] + TIMES + s[2], shapeIcon(s[1], s[2])]; }), st.shape, function (v) { st.shape = v; persist(); drawCut(); });
