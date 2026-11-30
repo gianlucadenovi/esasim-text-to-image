@@ -5,8 +5,8 @@
     },
     "name": "1 · Image Studio",
     "description": "Segmind Vega, downloaded once onto the machine, turns one prompt into 20 images (seeds 1 to 20), each shown live as it is made.",
-    "published_version": 12,
-    "updated": "2026-11-30 19:45:02",
+    "published_version": 13,
+    "updated": "2026-11-30 19:55:59",
     "graph": {
         "nodes": [
             {
@@ -34,10 +34,10 @@
                 "y": 200,
                 "params": {
                     "prompt": "Colorful tropical birds perched on a mossy branch, photorealistic, highly detailed",
-                    "count": 2,
+                    "count": 4,
                     "model": "auto (Vega on an NVIDIA GPU, Vega RT on a CPU)",
                     "model_id": "",
-                    "quant": "8-bit dynamic (weights and activations)",
+                    "quant": "Original (the model's own precision)",
                     "negative": "blurry, low quality, distorted, deformed, text, watermark, logo",
                     "variations": "",
                     "seed": 1,
