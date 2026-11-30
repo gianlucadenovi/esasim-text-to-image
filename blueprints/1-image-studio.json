@@ -6,7 +6,7 @@
     "name": "1 · Image Studio",
     "description": "Segmind Vega, downloaded once onto the machine, turns one prompt into 20 images (seeds 1 to 20), each shown live as it is made.",
     "published_version": 7,
-    "updated": "2026-11-30 19:03:20",
+    "updated": "2026-11-30 19:04:27",
     "graph": {
         "nodes": [
             {
@@ -101,6 +101,12 @@
         "dash": {
             "items": {
                 "gallery": {
+                    "x": 6,
+                    "y": 0,
+                    "w": 6,
+                    "h": 24
+                },
+                "studio": {
                     "x": 0,
                     "y": 0,
                     "w": 6,

@@ -10,7 +10,7 @@
 
 **One prompt, as many different images as you want, made on your own machine by open models from Hugging Face.**
 
-The worker downloads a text-to-image model from Hugging Face once and runs it on the machine's NVIDIA GPU, Tenstorrent card or CPU. It turns a prompt into any number of images (20 in the demo), and each one appears in the view as soon as it is made. Models go from small (0.7 billion parameters, runs anywhere) to large (12 billion, for cloud GPUs).
+The worker downloads a text-to-image model from Hugging Face once and runs it on the machine's NVIDIA GPU, Tenstorrent card or CPU. It turns a prompt into any number of images, and each one appears in the view as soon as it is made. Models go from small (0.7 billion parameters, runs anywhere) to large (12 billion, for cloud GPUs).
 
 ![type](https://img.shields.io/badge/type-Generative%20AI-blue) ![language](https://img.shields.io/badge/language-Python-3776AB) ![runs on](https://img.shields.io/badge/runs%20on-NVIDIA%20%7C%20Tenstorrent%20%7C%20CPU-6f42c1) ![models](https://img.shields.io/badge/models-Hugging%20Face-yellow) [![made with](https://img.shields.io/badge/made%20with-EsaSim-0b7285)](https://esacode.com/)
 
@@ -24,7 +24,12 @@ The model is downloaded from Hugging Face the first time, only the parts the pip
 
 ## Flows
 
-- **1 · One prompt, any number of images**: Segmind Vega makes 20 images of a rover in a Martian canyon (seeds 1 to 20; set **Images** to any number). The view shows them in a grid as they are made, the seconds each took and a table of seeds and prompts.
+- **1 · Image Studio**: make images from the View, in three steps, with no settings to fill in the editor:
+  1. **What should it show?** Describe the subject, or pick an idea (birds, a Mars rover, a cozy cabin, a robot portrait…).
+  2. **What should it look like?** Styles (photoreal, cinematic, watercolor, oil painting, anime, 3D render, pixel art…), a light and a framing. With **One style per image**, each image takes the next style in turn. The line *The model reads* shows the prompt the model gets.
+  3. **How many, what shape?** 1 to 20 images; square, landscape, portrait or wide. Then **Create the images**.
+
+  The gear (top left) opens the model, where it runs, the file type (PNG or JPG), the first seed, steps, guidance and what to avoid. A run screen follows the run: the model download, the step of each image, the pictures as they come. After a run: **Change the style**, **New takes** (the same settings with the next seeds) or **Something else**. **2 · Your images** keeps every image across runs, newest first, with a card for the one being made.
 - **2 · One prompt, ten styles**: the same scene in ten styles (sunrise, night under the Milky Way, dust storm, seen from orbit, watercolour, pencil sketch, retro illustration…), two seeds each, with **Variations** added to the prompt in turn.
 - **3 · Small to large: four models**: the same prompt and seeds on Vega RT, Vega, SSD-1B and SDXL 1.0 (0.7B to 3.5B parameters): their images side by side, and a chart of the seconds per image of each.
 
@@ -38,7 +43,7 @@ The model is downloaded from Hugging Face the first time, only the parts the pip
 | **SDXL 1.0** (Stability AI) | 3.5B | 30 | CreativeML Open RAIL++-M | NVIDIA GPU, 12 GB (8 GB works, its parts taking turns) |
 | **FLUX.1 schnell** (Black Forest Labs) | 12B | 4 | Apache-2.0, gated | a cloud GPU with about 40 GB (24 GB works, slower); needs a Hugging Face token |
 
-*auto* (the default) uses Vega on a GPU or a Tenstorrent card and Vega RT on a CPU, at 768 px there. A model larger than the GPU still runs: its parts take turns on the GPU, or come layer by layer (slower). Any other text-to-image model in the diffusers format can be named instead (Model: Other), from Hugging Face or a folder on the machine.
+*auto* (the default) uses Vega on a GPU or a Tenstorrent card and Vega RT on a CPU, at 768 px there. A model larger than the GPU still runs: its parts take turns on the GPU, or come layer by layer (slower). Any other text-to-image model in the diffusers format can be named instead (Model: Other, in the Text to image block), from Hugging Face or a folder on the machine.
 
 ## Where it runs
 
@@ -46,7 +51,7 @@ The model is downloaded from Hugging Face the first time, only the parts the pip
 - **Tenstorrent** (Wormhole, Blackhole): through **TT-XLA**, PyTorch/XLA with Tenstorrent's plugin (pip package `pjrt-plugin-tt`), installed on the machine as TT-Forge's documentation says. The model computes in bfloat16; the first image compiles its denoiser for the chip, which takes minutes, and the next ones reuse it. Diffusion models on TT-XLA are recent: if the compiler cannot run an operation of a model yet, *auto* goes on with the GPU or the CPU and the log says why; choosing **Tenstorrent** as the accelerator stops the run instead, with the compiler's message.
 - **CPU**: any computer, with Vega RT at 768 px; much slower than a GPU.
 
-**Accelerator** chooses: *auto* takes a Tenstorrent card, else an NVIDIA GPU, else the CPU; naming one stops the block if the machine does not have it.
+**Run on** (Studio gear) or **Accelerator** (block) chooses: *auto* takes a Tenstorrent card, else an NVIDIA GPU, else the CPU; naming one stops the block if the machine does not have it.
 
 ## What you need
 
@@ -59,22 +64,24 @@ The model is downloaded from Hugging Face the first time, only the parts the pip
 ## How to run it
 
 1. Under **Compute**, check that a machine is available for this project.
-2. Open a flow under **Blueprint**; change the **Prompt** and the number of **Images** of the Text to image block if you like.
-3. Press **Run**. The first run downloads the model (the progress shows on the block); then the images come one after the other.
-4. Open the **View** to watch them arrive.
+2. Open **1 · Image Studio** and its **View**.
+3. Describe the image, pick the styles, the number and the shape, and press **Create the images**. The first run downloads the model (the run screen shows it); then the images come one after the other into **Your images**.
+4. In **Your images**, click an image to see it large (arrows or arrow keys to move, Esc to close), ⓘ for its details, the arrow to download it, the trash to delete it (Undo for a few seconds), **Save all** for every image left with a table of their details.
+
+Flows 2 and 3 run from the editor: change the **Prompt** and the number of **Images** of the Text to image block if you like, press **Run** and open the **View**.
 
 ## Settings worth knowing
 
-- **Prompt**: what the image shows, its light and its style. **Negative prompt**: what it should not show (models with guidance).
-- **Images**: how many, any number. **First seed**: image n uses seed + n − 1; 0 gives new images at every run.
-- **Images at once**: several images per pass of the model (large GPUs); the images are the same as one at a time.
-- **Variations** (one per line): added to the prompt in turn, to explore styles as well as seeds.
-- **Model** and **Accelerator**: as above. **Steps**, **Guidance**, **Width** and **Height**: 0 keeps the model's own.
+- **Prompt**: what the image shows, its light and its style. **Negative prompt** (Studio: *Avoid*): what it should not show (models with guidance).
+- **Images**: how many, any number. **First seed**: image n uses seed + n − 1; 0 gives new images at every run. **New takes** in the Studio goes on with the next seeds.
+- **Images at once** (block): several images per pass of the model (large GPUs); the images are the same as one at a time.
+- **Variations** (one per line): added to the prompt in turn, to explore styles as well as seeds (the Studio's *One style per image*).
+- **Model** and **Accelerator**: as above. **Steps**, **Guidance**, **Width** and **Height**: 0 keeps the model's own (the Studio sets width and height from the shape).
 - **Hugging Face token**: empty uses the token in the profile of whoever runs the flow.
 
 ## What you get
 
-- **Images**: `image_01_seed1.png` … (more digits past 99 images) in Results, shown in the view's grid as they are made. A click opens an image full size on top of the grid: the arrows (or the arrow keys, or a swipe) go through all of them, × (or Esc) comes back. The grid keeps the latest 200 while the run goes on; every image is in Results.
+- **Images**: `image_01_seed1.png` … (more digits past 99 images) in Results. In the Studio flow, **Your images** keeps them across runs (deleted ones stay hidden); in flows 2 and 3, the view's grid shows them as they are made.
 - **Images table**: for each image its seed, prompt, variation, steps, guidance, size, time, model, licence and device.
 - **Summary**: one row per run (model, parameters, steps, size, device, images at once, seconds per image, loading time, licence); flow 3 joins those of four models into a chart.
 - **generation.json**: the model, its licence, the settings and the total time, to make the same images again.
@@ -86,7 +93,7 @@ The model is downloaded from Hugging Face the first time, only the parts the pip
 - **Stable Diffusion XL 1.0**, [huggingface.co/stabilityai/stable-diffusion-xl-base-1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0): CreativeML Open RAIL++-M, which allows use, commercial included, with use restrictions listed in the licence.
 - **FLUX.1 [schnell]**, [huggingface.co/black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell): Apache-2.0; access is gated (accept its conditions on Hugging Face).
 - With another model, the block reads the licence from its model card, records it with every image, and says so in the log when it limits use (non-commercial, research only) or is not stated.
-- The code of the block is EsaSim's.
+- The code of the blocks is EsaSim's.
 
 ## Notes
 
