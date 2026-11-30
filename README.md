@@ -109,13 +109,13 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 
 ### Blueprints in this repository
 
-- [1 · Image Studio](blueprints/1-image-studio.json) · 3 blocks · version 10
+- [1 · Image Studio](blueprints/1-image-studio.json) · 3 blocks · version 11
 - [2 · One prompt, ten styles](blueprints/2-one-prompt-ten-styles.json) · 4 blocks
 - [3 · Small to large: four models](blueprints/3-small-to-large-four-models.json) · 12 blocks
 
 ### Workspace blocks it uses
 
-- [Image Studio](blocks/ws-image-studio) · version 3
+- [Image Studio](blocks/ws-image-studio) · version 4
 - [Your images: see, keep, delete](blocks/ws-your-images-see-keep-delete) · version 3
 
 ### Assets

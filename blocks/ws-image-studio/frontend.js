@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Image Studio (ws-image-studio) · version 3 · view, JavaScript: function render(ctx)
+// Image Studio (ws-image-studio) · version 4 · view, JavaScript: function render(ctx)
 // Three steps to a set of images (subject, style, how many and what shape), a gear for the model, a run screen with rings around the logo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -26,12 +26,12 @@ function render(ctx) {
   // ---------- catalogues
   function opt(a, b, c) { return [a, b, c].join(' ' + DOT + ' '); }
   var MODELS = [
-    { id: 'auto (Vega on an NVIDIA GPU, Vega RT on a CPU)', name: 'Auto', size: 'Vega', tag: 'Best for this machine', note: 'Vega on an NVIDIA GPU, Vega RT (4 steps) on a CPU.', hw: 'Any machine', lic: 'Apache-2.0' },
-    { id: opt('Vega RT', '0.7B', '4 steps (fastest, any machine)'), name: 'Vega RT', size: '0.7B', tag: 'Fastest, 4 steps', note: 'Distilled Vega: an image in a second on a GPU, a few seconds on a CPU. Ignores the negative prompt.', hw: 'Any machine', lic: 'Apache-2.0' },
-    { id: opt('Vega', '0.7B', '25 steps (GPU 8 GB)'), name: 'Vega', size: '0.7B', tag: 'Quick and good', note: 'Segmind Vega: SDXL quality at a fraction of the size.', hw: 'GPU 8 GB', lic: 'Apache-2.0' },
-    { id: opt('SSD-1B', '1.3B', '25 steps (GPU 8 GB)'), name: 'SSD-1B', size: '1.3B', tag: 'More detail', note: 'Segmind SSD-1B: a distilled SDXL, finer detail than Vega.', hw: 'GPU 8 GB', lic: 'Apache-2.0' },
-    { id: opt('SDXL 1.0', '3.5B', '30 steps (GPU 12 GB)'), name: 'SDXL 1.0', size: '3.5B', tag: 'The classic', note: 'Stability AI SDXL base: rich, versatile images.', hw: 'GPU 12 GB', lic: 'CreativeML Open RAIL++-M' },
-    { id: opt('FLUX.1 schnell', '12B', '4 steps (GPU 40 GB, token)'), name: 'FLUX.1 schnell', size: '12B', tag: 'The best, 4 steps', note: 'Black Forest Labs: sharp, follows the prompt closely, can write text. Gated: a Hugging Face token in Profile > Keys; a cloud GPU.', hw: 'GPU 40 GB', lic: 'Apache-2.0' }
+    { id: 'auto (Vega on an NVIDIA GPU, Vega RT on a CPU)', name: 'Auto', size: 'Vega', tag: 'Best for this machine', note: 'Vega on an NVIDIA GPU, Vega RT (4 steps) on a CPU.', hw: 'Any machine', lic: 'Apache-2.0', fmt: 'FP16', parts: [[0.745, 0.8], [0.818, 0.97]], rest: 0.084, vram: 6 },
+    { id: opt('Vega RT', '0.7B', '4 steps (fastest, any machine)'), name: 'Vega RT', size: '0.7B', tag: 'Fastest, 4 steps', note: 'Distilled Vega: an image in a second on a GPU, a few seconds on a CPU. Ignores the negative prompt.', hw: 'Any machine', lic: 'Apache-2.0', fmt: 'FP16', parts: [[0.745, 0.8], [0.818, 0.97]], rest: 0.084, vram: 6 },
+    { id: opt('Vega', '0.7B', '25 steps (GPU 8 GB)'), name: 'Vega', size: '0.7B', tag: 'Quick and good', note: 'Segmind Vega: SDXL quality at a fraction of the size.', hw: 'GPU 8 GB', lic: 'Apache-2.0', fmt: 'FP16', parts: [[0.745, 0.8], [0.818, 0.97]], rest: 0.084, vram: 6 },
+    { id: opt('SSD-1B', '1.3B', '25 steps (GPU 8 GB)'), name: 'SSD-1B', size: '1.3B', tag: 'More detail', note: 'Segmind SSD-1B: a distilled SDXL, finer detail than Vega.', hw: 'GPU 8 GB', lic: 'Apache-2.0', fmt: 'FP16', parts: [[1.3, 0.8], [0.818, 0.97]], rest: 0.084, vram: 7 },
+    { id: opt('SDXL 1.0', '3.5B', '30 steps (GPU 12 GB)'), name: 'SDXL 1.0', size: '3.5B', tag: 'The classic', note: 'Stability AI SDXL base: rich, versatile images.', hw: 'GPU 12 GB', lic: 'CreativeML Open RAIL++-M', fmt: 'FP16', parts: [[2.57, 0.8], [0.818, 0.97]], rest: 0.084, vram: 11 },
+    { id: opt('FLUX.1 schnell', '12B', '4 steps (GPU 40 GB, token)'), name: 'FLUX.1 schnell', size: '12B', tag: 'The best, 4 steps', note: 'Black Forest Labs: sharp, follows the prompt closely, can write text. Gated: a Hugging Face token in Profile > Keys; a cloud GPU.', hw: 'GPU 40 GB', lic: 'Apache-2.0', fmt: 'BF16', parts: [[11.9, 0.99], [4.76, 0.97], [0.123, 0.97]], rest: 0.084, vram: 36 }
   ];
   var BY = {}; MODELS.forEach(function (m) { BY[m.id] = m; });
   var IDEAS = [
@@ -55,14 +55,28 @@ function render(ctx) {
   var COUNTS = [1, 2, 4, 8, 12, 20];
   var ACCS = [['auto', 'Auto'], ['NVIDIA GPU', 'NVIDIA GPU'], ['CPU', 'CPU'], ['Tenstorrent', 'Tenstorrent']];
   var FORMATS = [['png', 'PNG'], ['jpg', 'JPG']];
+  // quantization: the values the Text to image block takes, and the size of the model at each (estimates: the run's log
+  // gives the measured sizes). A model part: [billions of parameters, share of them in Linear layers (what is quantized)].
+  var QV = { original: "Original (the model's own precision)", dyn8: '8-bit dynamic (weights and activations)', w8: '8-bit weights', w4: '4-bit weights (NVIDIA GPU)' };
+  var QUANTS = [['original', 'Original'], ['dyn8', '8-bit dynamic'], ['w8', '8-bit weights'], ['w4', '4-bit weights']];
+  function qsize(m, mode, bytes) {
+    var gb = (m.rest || 0) * bytes;
+    (m.parts || []).forEach(function (p) {
+      var lin = p[0] * p[1];
+      gb += mode === 'original' ? p[0] * bytes : (mode === 'w4' ? lin * 0.56 : lin * 1.03) + (p[0] - lin) * bytes;
+    });
+    return gb;
+  }
+  function gbs(x) { return (x < 1 ? Math.round(x * 100) / 100 : Math.round(x * 10) / 10) + ' GB'; }
 
   // ---------- state
   var defaults = { text: '', model: MODELS[0].id, styles: ['Photoreal'], mix: false, light: 'Any', frame: 'Any', shape: 'Square', count: 4,
-    seed: 1, steps: 0, guidance: 0, negative: 'blurry, low quality, distorted, deformed, text, watermark, logo', accelerator: 'auto', format: 'png' };
+    seed: 1, steps: 0, guidance: 0, negative: 'blurry, low quality, distorted, deformed, text, watermark, logo', accelerator: 'auto', format: 'png', quant: 'original' };
   var saved = (ctx.state && ctx.state.settings) || {};
   var st = Object.assign({}, defaults, saved);
   if (!BY[st.model]) st.model = MODELS[0].id;
   if (!Array.isArray(st.styles)) st.styles = [];
+  if (!QV[st.quant]) st.quant = 'original';
   var page = (ctx.state && ctx.state.page) || 1, gear = false, busy = false, lastRun = (ctx.state && ctx.state.lastRun) || null;
   function persist(sync) { if (ctx.saveState) ctx.saveState({ settings: st, page: page, lastRun: lastRun }, !!sync); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -204,6 +218,7 @@ function render(ctx) {
     + '<div class="is-veil" data-o="veil"></div><aside class="is-drawer" data-o="drawer"><div class="is-dh">' + GEAR + 'Settings</div><div class="is-db">'
     + '<div class="is-f"><span>Model</span><div style="display:flex;flex-direction:column;gap:8px" data-o="models"></div></div>'
     + '<div class="is-f"><span>Run on</span><div class="is-seg" data-o="acc"></div><div class="is-hint">Auto: a Tenstorrent card, else an NVIDIA GPU, else the CPU (on a CPU, images are 768 px and take longer).</div></div>'
+    + '<div class="is-f"><span>Quantization</span><div class="is-seg is-even" style="--n:4" data-o="quant"></div><div class="is-read" data-o="qinfo"></div></div>'
     + '<div class="is-f"><span>File</span><div class="is-seg" data-o="fmt"></div></div>'
     + '<div class="is-row"><div class="is-f"><span>First seed (0 = random)</span><input type="number" min="0" max="2147483647" step="1" data-o="seed" style="width:150px"></div>'
     + '<div class="is-f"><span>Steps (0 = model\'s)</span><input type="number" min="0" max="150" step="1" data-o="steps" style="width:110px"></div>'
@@ -233,17 +248,35 @@ function render(ctx) {
   function header() {
     var m = BY[st.model];
     o('mname').querySelector('b').textContent = m.name + ' ' + DOT + ' ' + m.size;
-    o('mname').querySelector('span').textContent = [m.tag, pick(ACCS, st.accelerator)[1], m.lic].join(' ' + DOT + ' ');
+    o('mname').querySelector('span').textContent = [m.tag, pick(ACCS, st.accelerator)[1]].concat(st.quant !== 'original' ? [pick(QUANTS, st.quant)[1]] : []).concat([m.lic]).join(' ' + DOT + ' ');
   }
   function seg(host, list, val, onpick) {
     host.innerHTML = list.map(function (x, i) { return '<button type="button" data-i="' + i + '" class="' + (String(x[0]) === String(val) ? 'on' : '') + '">' + (x[3] || '') + esc(x[1]) + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</button>'; }).join('');
     Array.prototype.forEach.call(host.querySelectorAll('button'), function (b) { b.onclick = function () { onpick(list[+b.getAttribute('data-i')][0]); }; });
   }
+  function drawQuant() {                             // the stored format, the size at each setting, and whether it is worth it
+    var m = BY[st.model], cpu = st.accelerator === 'CPU', b = cpu ? 4 : 2, base = qsize(m, 'original', b);
+    seg(o('quant'), QUANTS.map(function (q) {
+      var na = q[0] === 'w4' && cpu;
+      return [q[0], q[1], na ? 'GPU only' : (q[0] === 'original' ? '' : U(8776) + ' ') + gbs(qsize(m, q[0], b))];
+    }), st.quant, function (v) { st.quant = v; persist(); drawGear(); header(); });
+    var name = m.name === 'Auto' ? 'Vega' : m.name, disk = qsize(m, 'original', m.fmt === 'FP32' ? 4 : 2);
+    var q8 = qsize(m, 'w8', 2) / qsize(m, 'original', 2), q4 = qsize(m, 'w4', 2) / qsize(m, 'original', 2);
+    var t = '<b>' + esc(name) + '</b> is stored in <b>' + m.fmt + '</b>: ' + gbs(disk) + ' of weights. ';
+    t += cpu ? 'On a CPU it runs in FP32: ' + gbs(base) + ' of memory; 8-bit makes that about ' + gbs(qsize(m, 'w8', 4)) + ' (4-bit needs an NVIDIA GPU). '
+      : 'On an NVIDIA GPU it runs in ' + m.fmt + ' and needs about ' + m.vram + ' GB of GPU memory: about ' + Math.ceil(m.vram * q8) + ' GB with 8-bit, ' + Math.ceil(m.vram * q4) + ' GB with 4-bit' + (st.accelerator === 'auto' ? ' (on a CPU, FP32: ' + gbs(qsize(m, 'original', 4)) + ')' : '') + '. ';
+    t += cpu ? 'Worth it when the computer is short of memory; images look almost the same.'
+      : m.vram <= 8 ? 'It already fits an 8 GB GPU such as the RTX 3070: keep Original, quantize only on a smaller GPU.'
+      : 'Worth it on a GPU under ' + m.vram + ' GB: instead of offloading parts to the computer\'s memory (slow), 8-bit or 4-bit can keep it whole on the GPU.';
+    t += ' The VAE stays as it is; quality drops a little with 8-bit, more with 4-bit.';
+    o('qinfo').innerHTML = t;
+  }
   function drawGear() {
-    o('models').innerHTML = MODELS.map(function (m, i) { return '<button type="button" class="is-m' + (m.id === st.model ? ' on' : '') + '" data-m="' + i + '"><b>' + esc(m.name + ' ' + DOT + ' ' + m.size + ' ' + DOT + ' ' + m.tag) + '</b><span>' + esc(m.note) + '</span><span>' + esc(m.hw + ' ' + DOT + ' ' + m.lic) + '</span></button>'; }).join('');
+    o('models').innerHTML = MODELS.map(function (m, i) { return '<button type="button" class="is-m' + (m.id === st.model ? ' on' : '') + '" data-m="' + i + '"><b>' + esc(m.name + ' ' + DOT + ' ' + m.size + ' ' + DOT + ' ' + m.tag) + '</b><span>' + esc(m.note) + '</span><span>' + esc([m.fmt + ' ' + gbs(qsize(m, 'original', 2)), m.hw, m.lic].join(' ' + DOT + ' ')) + '</span></button>'; }).join('');
     all('[data-m]').forEach(function (b) { b.onclick = function () { st.model = MODELS[+b.getAttribute('data-m')].id; persist(); drawGear(); header(); drawCut(); }; });
-    seg(o('acc'), ACCS, st.accelerator, function (v) { st.accelerator = v; persist(); drawGear(); header(); });
+    seg(o('acc'), ACCS, st.accelerator, function (v) { st.accelerator = v; if (v === 'CPU' && st.quant === 'w4') st.quant = 'w8'; persist(); drawGear(); header(); });
     seg(o('fmt'), FORMATS, st.format, function (v) { st.format = v; persist(); drawGear(); });
+    drawQuant();
     o('seed').value = st.seed; o('steps').value = st.steps; o('guid').value = st.guidance; o('neg').value = st.negative;
   }
   o('seed').addEventListener('input', function () { st.seed = Math.max(0, Math.floor(+o('seed').value || 0)); persist(); });
@@ -313,7 +346,7 @@ function render(ctx) {
     var s = pick(SHAPES, st.shape);
     var gen = { prompt: base(), variations: variations().join('\n'), count: Math.max(1, Math.floor(+st.count || 1)), model: st.model,
       seed: seedFrom != null ? seedFrom : Math.max(0, Math.floor(+st.seed || 0)), steps: +st.steps || 0, guidance: +st.guidance || 0,
-      width: s[1], height: s[2], negative: String(st.negative || ''), accelerator: st.accelerator, format: st.format };
+      width: s[1], height: s[2], negative: String(st.negative || ''), accelerator: st.accelerator, format: st.format, quant: QV[st.quant] };
     var out = {}; out[GEN] = gen; return out;
   }
   function say(t) { o('msg').textContent = t; o('msg').style.display = t ? '' : 'none'; }
@@ -323,7 +356,7 @@ function render(ctx) {
     if (!String(st.text || '').trim()) { show(1); return; }
     say(''); busy = true;
     var p = params(seedFrom);
-    lastRun = { model: BY[st.model].name, count: p[GEN].count, shape: st.shape, seed: p[GEN].seed };
+    lastRun = { model: BY[st.model].name + (st.quant !== 'original' ? ' ' + DOT + ' ' + pick(QUANTS, st.quant)[1] : ''), count: p[GEN].count, shape: st.shape, seed: p[GEN].seed };
     persist(true); show('run'); events = []; seen = {};
     ctx.run({ params: p }).then(function () { busy = false; refresh(); }, function (e) { busy = false; say(e && e.message ? e.message : 'Could not start the run.'); show(3); });
   }
