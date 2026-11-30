@@ -1,0 +1,41 @@
+{
+    "id": "ws-image-studio",
+    "version": "1",
+    "name": "Image Studio",
+    "category": "Generative AI",
+    "icon": "image",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Three steps to a set of images (subject, style, how many and what shape), a gear for the model, a run screen with rings around the logo",
+    "help": "Wire the Text to image block's telemetry to Status. 1: describe the subject (or pick an idea). 2: styles (with \"One style per image\" each image takes the next style), light and framing; the line \"The model reads\" shows the prompt. 3: how many images and the shape, then Create the images. The gear opens the model, where it runs, the file type, first seed, steps, guidance and what to avoid. After a run: Change the style, New takes (the next seeds) or Something else. Settings go to the node named in Text to image node (default gen) for that run only.",
+    "inputs": [
+        {
+            "id": "status",
+            "label": "Status",
+            "type": "stream",
+            "optional": true,
+            "help": "The Text to image block's telemetry: download, step, image, generate"
+        }
+    ],
+    "outputs": [],
+    "params": [
+        {
+            "key": "gen_node",
+            "label": "Text to image node",
+            "type": "text",
+            "default": "gen",
+            "help": "The id of the Text to image node the Studio's settings go to"
+        }
+    ],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "permissions": [
+        "run"
+    ],
+    "esasim": {
+        "version": 1
+    }
+}

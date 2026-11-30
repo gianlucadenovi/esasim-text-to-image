@@ -12,10 +12,10 @@
     "readme": "README.md",
     "blueprints": [
         {
-            "name": "1 · One prompt, any number of images",
-            "file": "blueprints/1-one-prompt-any-number-of-images.json",
-            "published_version": 6,
-            "nodes": 5
+            "name": "1 · Image Studio",
+            "file": "blueprints/1-image-studio.json",
+            "published_version": 7,
+            "nodes": 3
         },
         {
             "name": "2 · One prompt, ten styles",
@@ -30,5 +30,16 @@
             "nodes": 12
         }
     ],
-    "blocks": []
+    "blocks": [
+        {
+            "id": "ws-image-studio",
+            "version": 1,
+            "name": "Image Studio"
+        },
+        {
+            "id": "ws-your-images-see-keep-delete",
+            "version": 1,
+            "name": "Your images: see, keep, delete"
+        }
+    ]
 }

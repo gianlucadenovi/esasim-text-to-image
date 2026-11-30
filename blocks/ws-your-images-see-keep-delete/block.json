@@ -1,0 +1,53 @@
+{
+    "id": "ws-your-images-see-keep-delete",
+    "version": "1",
+    "name": "Your images: see, keep, delete",
+    "category": "Generative AI",
+    "icon": "image",
+    "side": "frontend",
+    "customizable": true,
+    "summary": "Every image the runs made, newest first and kept across runs: large view with arrows, details, download, Save all, trash with Undo",
+    "help": "Wire the Text to image block: images to Images, table to Table, telemetry to Live. A small preview appears as each image is made, then the full file. Click an image to see it large (arrows, Esc, Delete). The trash hides an image (Undo for a few seconds); Save all downloads the images left, with a table of their details.",
+    "inputs": [
+        {
+            "id": "images",
+            "label": "Images",
+            "type": "files",
+            "optional": true,
+            "formats": [
+                "png",
+                "jpg",
+                "jpeg",
+                "webp"
+            ],
+            "help": "The images of the Text to image block"
+        },
+        {
+            "id": "table",
+            "label": "Table",
+            "type": "table",
+            "optional": true,
+            "formats": [
+                "csv"
+            ],
+            "help": "images.csv: prompt, style, seed, size, model of each image"
+        },
+        {
+            "id": "live",
+            "label": "Live",
+            "type": "stream",
+            "optional": true,
+            "help": "The Text to image block's telemetry: the pictures as they are made"
+        }
+    ],
+    "outputs": [],
+    "params": [],
+    "view": {
+        "w": 6,
+        "h": 7,
+        "resize": "both"
+    },
+    "esasim": {
+        "version": 1
+    }
+}
