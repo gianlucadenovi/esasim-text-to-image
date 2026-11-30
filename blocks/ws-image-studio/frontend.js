@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Image Studio (ws-image-studio) · version 2 · view, JavaScript: function render(ctx)
+// Image Studio (ws-image-studio) · version 3 · view, JavaScript: function render(ctx)
 // Three steps to a set of images (subject, style, how many and what shape), a gear for the model, a run screen with rings around the logo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -357,7 +357,10 @@ function render(ctx) {
     freshStatus().forEach(function (it) {
       var d = it.data || {};
       if (it.channel === 'download') { s.dl = d; s.last = 'download'; }
-      else if (it.channel === 'step') { s.step = d; s.of = Math.max(s.of, +d.of || 0); s.last = 'step'; }
+      else if (it.channel === 'step') {
+        if (+d.image && +d.image <= s.made) { s.made = 0; s.pics = []; s.restarted = true; }   // the task started again (another attempt)
+        s.step = d; s.of = Math.max(s.of, +d.of || 0); s.last = 'step';
+      }
       else if (it.channel === 'generate') { s.made = Math.max(s.made, +d.i || 0); s.of = Math.max(s.of, +d.of || 0); s.lastSecs = d.seconds; s.last = 'generate'; }
       else if (it.channel === 'image' && typeof d.image === 'string') { s.pics.push(d.image); s.of = Math.max(s.of, +d.of || 0); s.made = Math.max(s.made, +d.i || 0); }
     });
@@ -385,6 +388,7 @@ function render(ctx) {
     else if (r.status === 'queued' || r.status === 'waiting' || !r.id) { phase = 'Waiting for a worker' + ELL; detail = r.note || 'The run starts as soon as a worker is free.'; }
     else { phase = 'Loading the model' + ELL; detail = r.note || 'The first image of a run takes the longest.'; }
     if (s.dl && s.dl.of_gb) note('Model download: ' + s.dl.of_gb + ' GB');
+    if (s.restarted) note('The worker stopped answering: the run started again');
     for (var k2 = 1; k2 <= s.made; k2++) note('Image ' + k2 + ' of ' + of + ' made');
     if (s.pics.length !== thumbsShown) {             // the last pictures, small
       thumbsShown = s.pics.length; o('thumbs').innerHTML = '';

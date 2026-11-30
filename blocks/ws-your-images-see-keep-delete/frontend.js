@@ -1,5 +1,5 @@
 // ── EsaSim block ──────────────────────────────────────────────────────
-// Your images: see, keep, delete (ws-your-images-see-keep-delete) · version 2 · view, JavaScript: function render(ctx)
+// Your images: see, keep, delete (ws-your-images-see-keep-delete) · version 3 · view, JavaScript: function render(ctx)
 // Every image the runs made, newest first and kept across runs: large view with arrows, details, download, Save all, trash with Undo
 // Workspace: Gianluca De Novi's workspace · Author: Gianluca De Novi
 // Saved: 2026-11-30
@@ -126,7 +126,7 @@ function render(ctx) {
       var s = stream[k], d = s.data || {};
       if (s.channel === 'generate') { gen.made = Math.max(gen.made, +d.i || 0); gen.of = Math.max(gen.of, +d.of || 0); }
       else if (s.channel === 'download') gen.dl = d;
-      else if (s.channel === 'step') { gen.step = d; gen.of = Math.max(gen.of, +d.of || 0); }
+      else if (s.channel === 'step') { if (+d.image && +d.image <= gen.made) gen.made = 0; gen.step = d; gen.of = Math.max(gen.of, +d.of || 0); }
       else if (s.channel === 'image' && typeof d.image === 'string') {
         var it = item(run, d.file || ('image_' + d.i));
         gen.made = Math.max(gen.made, +d.i || 0); gen.of = Math.max(gen.of, +d.of || 0);
