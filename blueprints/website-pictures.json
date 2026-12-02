@@ -5,8 +5,8 @@
     },
     "name": "Website pictures",
     "description": "Photo-style pictures for the website's empty slots: one per line of website/prompts.txt, two seeds each, SDXL.",
-    "published_version": 1,
-    "updated": "2026-12-02 21:54:31",
+    "published_version": 2,
+    "updated": "2026-12-02 22:02:47",
     "graph": {
         "nodes": [
             {
@@ -15,19 +15,9 @@
                 "x": 40,
                 "y": 40,
                 "params": {
-                    "files": "website/prompts-1.txt"
+                    "files": "website/prompts-ai.txt"
                 },
-                "title": "Prompts, first half"
-            },
-            {
-                "id": "p2",
-                "type": "project-assets",
-                "x": 40,
-                "y": 300,
-                "params": {
-                    "files": "website/prompts-2.txt"
-                },
-                "title": "Prompts, second half"
+                "title": "Prompts"
             },
             {
                 "id": "gen1",
@@ -36,7 +26,7 @@
                 "y": 40,
                 "params": {
                     "prompt": "",
-                    "count": 30,
+                    "count": 36,
                     "model": "SDXL 1.0 · 3.5B · 30 steps (GPU 12 GB)",
                     "quant": "Original (the model's own precision)",
                     "negative": "blurry, low quality, distorted, deformed, text, letters, watermark, logo, brand, signature, cartoon, extra limbs",
@@ -50,30 +40,7 @@
                     "format": "jpg",
                     "token": ""
                 },
-                "title": "Pictures, first half"
-            },
-            {
-                "id": "gen2",
-                "type": "text-to-image",
-                "x": 380,
-                "y": 300,
-                "params": {
-                    "prompt": "",
-                    "count": 28,
-                    "model": "SDXL 1.0 · 3.5B · 30 steps (GPU 12 GB)",
-                    "quant": "Original (the model's own precision)",
-                    "negative": "blurry, low quality, distorted, deformed, text, letters, watermark, logo, brand, signature, cartoon, extra limbs",
-                    "variations": "",
-                    "seed": 7,
-                    "steps": 0,
-                    "guidance": 0,
-                    "width": 1344,
-                    "height": 768,
-                    "accelerator": "NVIDIA GPU",
-                    "format": "jpg",
-                    "token": ""
-                },
-                "title": "Pictures, second half"
+                "title": "Pictures"
             },
             {
                 "id": "gallery",
@@ -97,17 +64,6 @@
                 }
             },
             {
-                "id": "p2.files>gen2.prompts",
-                "from": {
-                    "node": "p2",
-                    "port": "files"
-                },
-                "to": {
-                    "node": "gen2",
-                    "port": "prompts"
-                }
-            },
-            {
                 "id": "gen1.telemetry>gallery.live",
                 "from": {
                     "node": "gen1",
@@ -122,17 +78,6 @@
                 "id": "gen1.images>gallery.images",
                 "from": {
                     "node": "gen1",
-                    "port": "images"
-                },
-                "to": {
-                    "node": "gallery",
-                    "port": "images"
-                }
-            },
-            {
-                "id": "gen2.images>gallery.images",
-                "from": {
-                    "node": "gen2",
                     "port": "images"
                 },
                 "to": {

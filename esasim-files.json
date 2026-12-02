@@ -42,6 +42,13 @@
             "in": "repo"
         },
         {
+            "path": "website/prompts-ai.txt",
+            "size": 2793,
+            "sha256": "d863eb6844e6d684cae85b9c02af8a588de46f018170b482f798f686aa2fbda6",
+            "zip": "assets/website/prompts-ai.txt",
+            "in": "repo"
+        },
+        {
             "path": "website/prompts.txt",
             "size": 4478,
             "sha256": "70d79d4109ff7eb1f5b0c060f428a3991df8caeae24ed12b8da8f4579447a3b7",
@@ -49,5 +56,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-02T21:11:39+00:00"
+    "saved": "2026-12-02T22:02:58+00:00"
 }
