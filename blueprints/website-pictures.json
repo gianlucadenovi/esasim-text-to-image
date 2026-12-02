@@ -6,7 +6,7 @@
     "name": "Website pictures",
     "description": "Photo-style pictures for the website's empty slots: one per line of website/prompts.txt, two seeds each, SDXL.",
     "published_version": 1,
-    "updated": "2026-12-02 21:11:25",
+    "updated": "2026-12-02 21:54:31",
     "graph": {
         "nodes": [
             {
@@ -154,7 +154,14 @@
         ],
         "notes": [],
         "dash": {
-            "items": []
+            "items": {
+                "gallery": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 6,
+                    "h": 13
+                }
+            }
         }
     }
 }
