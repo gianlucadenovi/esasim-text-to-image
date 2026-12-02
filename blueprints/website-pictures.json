@@ -1,0 +1,105 @@
+{
+    "esasim": {
+        "kind": "blueprint",
+        "flow_id": 162
+    },
+    "name": "Website pictures",
+    "description": "Photo-style pictures for the website's empty slots: one per line of website/prompts.txt, two seeds each, SDXL.",
+    "published_version": 0,
+    "updated": "2026-12-02 21:10:50",
+    "graph": {
+        "nodes": [
+            {
+                "id": "prompts",
+                "type": "project-assets",
+                "x": 40,
+                "y": 40,
+                "params": {
+                    "files": "website/prompts.txt"
+                },
+                "title": "Prompts"
+            },
+            {
+                "id": "gen",
+                "type": "text-to-image",
+                "x": 380,
+                "y": 40,
+                "params": {
+                    "prompt": "",
+                    "count": 58,
+                    "model": "SDXL 1.0 · 3.5B · 30 steps (GPU 12 GB)",
+                    "quant": "Original (the model's own precision)",
+                    "negative": "blurry, low quality, distorted, deformed, text, letters, watermark, logo, brand, signature, cartoon, extra limbs",
+                    "variations": "",
+                    "seed": 7,
+                    "steps": 0,
+                    "guidance": 0,
+                    "width": 1344,
+                    "height": 768,
+                    "accelerator": "NVIDIA GPU",
+                    "format": "jpg",
+                    "token": ""
+                },
+                "title": "Text to image"
+            },
+            {
+                "id": "gallery",
+                "type": "ws-your-images-see-keep-delete",
+                "x": 720,
+                "y": 40,
+                "params": [],
+                "title": "Your images"
+            }
+        ],
+        "edges": [
+            {
+                "id": "prompts.files>gen.prompts",
+                "from": {
+                    "node": "prompts",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "gen",
+                    "port": "prompts"
+                }
+            },
+            {
+                "id": "gen.telemetry>gallery.live",
+                "from": {
+                    "node": "gen",
+                    "port": "telemetry"
+                },
+                "to": {
+                    "node": "gallery",
+                    "port": "live"
+                }
+            },
+            {
+                "id": "gen.images>gallery.images",
+                "from": {
+                    "node": "gen",
+                    "port": "images"
+                },
+                "to": {
+                    "node": "gallery",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "gen.table>gallery.table",
+                "from": {
+                    "node": "gen",
+                    "port": "table"
+                },
+                "to": {
+                    "node": "gallery",
+                    "port": "table"
+                }
+            }
+        ],
+        "notes": [],
+        "dash": {
+            "items": []
+        }
+    }
+}

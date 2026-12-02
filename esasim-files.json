@@ -26,7 +26,14 @@
             "sha256": "5165bee68f3a011323761eb87cfae64a9f5076c092c6f27f2627a1a1820c1091",
             "zip": "assets/textures/esacode-logo.png",
             "in": "repo"
+        },
+        {
+            "path": "website/prompts.txt",
+            "size": 4478,
+            "sha256": "70d79d4109ff7eb1f5b0c060f428a3991df8caeae24ed12b8da8f4579447a3b7",
+            "zip": "assets/website/prompts.txt",
+            "in": "repo"
         }
     ],
-    "saved": "2026-11-30T19:09:00+00:00"
+    "saved": "2026-12-02T21:11:00+00:00"
 }

@@ -112,6 +112,7 @@ An [EsaSim](https://esacode.com/) project of the workspace Gianluca De Novi's wo
 - [1 · Image Studio](blueprints/1-image-studio.json) · 3 blocks · version 13
 - [2 · One prompt, ten styles](blueprints/2-one-prompt-ten-styles.json) · 4 blocks
 - [3 · Small to large: four models](blueprints/3-small-to-large-four-models.json) · 12 blocks
+- [Website pictures](blueprints/website-pictures.json) · 3 blocks
 
 ### Workspace blocks it uses
 
@@ -125,5 +126,6 @@ The files the project's views draw with (3D models, textures, sounds), in [asset
 - [covers/1f5b0288-b4b0-4afe-b510-7b2d43cf8ad0.png](assets/covers/1f5b0288-b4b0-4afe-b510-7b2d43cf8ad0.png) · 452 KB
 - [covers/cover.jpg](assets/covers/cover.jpg) · 112 KB
 - [textures/esacode-logo.png](assets/textures/esacode-logo.png) · 25 KB
+- [website/prompts.txt](assets/website/prompts.txt) · 4.4 KB
 
 Keys pasted in blocks (secret settings) are not saved here, nor are the team and the results of runs.

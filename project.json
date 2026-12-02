@@ -28,6 +28,12 @@
             "file": "blueprints/3-small-to-large-four-models.json",
             "published_version": 0,
             "nodes": 12
+        },
+        {
+            "name": "Website pictures",
+            "file": "blueprints/website-pictures.json",
+            "published_version": 0,
+            "nodes": 3
         }
     ],
     "blocks": [
