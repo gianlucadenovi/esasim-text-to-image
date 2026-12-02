@@ -5,28 +5,38 @@
     },
     "name": "Website pictures",
     "description": "Photo-style pictures for the website's empty slots: one per line of website/prompts.txt, two seeds each, SDXL.",
-    "published_version": 0,
-    "updated": "2026-12-02 21:10:50",
+    "published_version": 1,
+    "updated": "2026-12-02 21:11:25",
     "graph": {
         "nodes": [
             {
-                "id": "prompts",
+                "id": "p1",
                 "type": "project-assets",
                 "x": 40,
                 "y": 40,
                 "params": {
-                    "files": "website/prompts.txt"
+                    "files": "website/prompts-1.txt"
                 },
-                "title": "Prompts"
+                "title": "Prompts, first half"
             },
             {
-                "id": "gen",
+                "id": "p2",
+                "type": "project-assets",
+                "x": 40,
+                "y": 300,
+                "params": {
+                    "files": "website/prompts-2.txt"
+                },
+                "title": "Prompts, second half"
+            },
+            {
+                "id": "gen1",
                 "type": "text-to-image",
                 "x": 380,
                 "y": 40,
                 "params": {
                     "prompt": "",
-                    "count": 58,
+                    "count": 30,
                     "model": "SDXL 1.0 · 3.5B · 30 steps (GPU 12 GB)",
                     "quant": "Original (the model's own precision)",
                     "negative": "blurry, low quality, distorted, deformed, text, letters, watermark, logo, brand, signature, cartoon, extra limbs",
@@ -40,7 +50,30 @@
                     "format": "jpg",
                     "token": ""
                 },
-                "title": "Text to image"
+                "title": "Pictures, first half"
+            },
+            {
+                "id": "gen2",
+                "type": "text-to-image",
+                "x": 380,
+                "y": 300,
+                "params": {
+                    "prompt": "",
+                    "count": 28,
+                    "model": "SDXL 1.0 · 3.5B · 30 steps (GPU 12 GB)",
+                    "quant": "Original (the model's own precision)",
+                    "negative": "blurry, low quality, distorted, deformed, text, letters, watermark, logo, brand, signature, cartoon, extra limbs",
+                    "variations": "",
+                    "seed": 7,
+                    "steps": 0,
+                    "guidance": 0,
+                    "width": 1344,
+                    "height": 768,
+                    "accelerator": "NVIDIA GPU",
+                    "format": "jpg",
+                    "token": ""
+                },
+                "title": "Pictures, second half"
             },
             {
                 "id": "gallery",
@@ -53,20 +86,31 @@
         ],
         "edges": [
             {
-                "id": "prompts.files>gen.prompts",
+                "id": "p1.files>gen1.prompts",
                 "from": {
-                    "node": "prompts",
+                    "node": "p1",
                     "port": "files"
                 },
                 "to": {
-                    "node": "gen",
+                    "node": "gen1",
                     "port": "prompts"
                 }
             },
             {
-                "id": "gen.telemetry>gallery.live",
+                "id": "p2.files>gen2.prompts",
                 "from": {
-                    "node": "gen",
+                    "node": "p2",
+                    "port": "files"
+                },
+                "to": {
+                    "node": "gen2",
+                    "port": "prompts"
+                }
+            },
+            {
+                "id": "gen1.telemetry>gallery.live",
+                "from": {
+                    "node": "gen1",
                     "port": "telemetry"
                 },
                 "to": {
@@ -75,9 +119,9 @@
                 }
             },
             {
-                "id": "gen.images>gallery.images",
+                "id": "gen1.images>gallery.images",
                 "from": {
-                    "node": "gen",
+                    "node": "gen1",
                     "port": "images"
                 },
                 "to": {
@@ -86,9 +130,20 @@
                 }
             },
             {
-                "id": "gen.table>gallery.table",
+                "id": "gen2.images>gallery.images",
                 "from": {
-                    "node": "gen",
+                    "node": "gen2",
+                    "port": "images"
+                },
+                "to": {
+                    "node": "gallery",
+                    "port": "images"
+                }
+            },
+            {
+                "id": "gen1.table>gallery.table",
+                "from": {
+                    "node": "gen1",
                     "port": "table"
                 },
                 "to": {

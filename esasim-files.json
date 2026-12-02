@@ -28,6 +28,20 @@
             "in": "repo"
         },
         {
+            "path": "website/prompts-1.txt",
+            "size": 2313,
+            "sha256": "a4bbfcf1b975d381c657ec1b5c9e5d58ddc134633cb785b76909089c2adab473",
+            "zip": "assets/website/prompts-1.txt",
+            "in": "repo"
+        },
+        {
+            "path": "website/prompts-2.txt",
+            "size": 2165,
+            "sha256": "5ee4702afd5b3e9ad2693e742340bc0fc0f0e7dc0c958cb409e222373a114c33",
+            "zip": "assets/website/prompts-2.txt",
+            "in": "repo"
+        },
+        {
             "path": "website/prompts.txt",
             "size": 4478,
             "sha256": "70d79d4109ff7eb1f5b0c060f428a3991df8caeae24ed12b8da8f4579447a3b7",
@@ -35,5 +49,5 @@
             "in": "repo"
         }
     ],
-    "saved": "2026-12-02T21:11:00+00:00"
+    "saved": "2026-12-02T21:11:39+00:00"
 }

@@ -1,0 +1,14 @@
+Photograph of a fleet of small autonomous mobile robots carrying shelves in a warehouse aisle, bright clean lighting, realistic, high detail
+Photograph of a humanoid robot walking in a modern research lab, white and grey robot, engineers in the background, realistic, high detail
+Photograph of a university robotics lab, students working together with a robot arm and a workstation with monitors, warm natural light, realistic, high detail
+Photograph of a rugged unmanned ground vehicle crossing rough rocky terrain at dawn with a drone flying overhead, cinematic, realistic, high detail
+Photograph of a quadcopter drone approaching a landing pad on the roof of a moving vehicle, motion blur on the road, a thin glowing trajectory line in the air, realistic, high detail
+Photograph of surgical robot arms above an operating table with a translucent glowing anatomical model, modern hospital, blue and white light, realistic, high detail
+Photograph of a warehouse aisle with autonomous mobile robots, faint glowing floor path overlay, tall shelving, realistic, high detail
+Underwater photograph of a torpedo-shaped autonomous underwater vehicle gliding past a subsea pipeline in deep blue water, light rays, realistic, high detail
+Underwater photograph of a large work-class ROV with a manipulator arm and bright lights at a subsea wellhead, deep water, realistic, high detail
+Photograph of a university lab with a shared GPU server rack and students working at computer workstations, realistic, natural light, high detail
+Photograph of an industrial robot arm picking mixed parts from a blue tote, faint glowing green grasp markers overlaid, factory lighting, realistic, high detail
+A grid of nine rendered frames of the same robot bin picking scene under different lighting colours and object poses, computer graphics renders, clean, high detail
+Split image, left half a clean 3D render of a robot arm grasping a box, right half a photograph of the same real robot arm grasping the same box in a lab, high detail
+3D simulation render of a rugged six-wheeled robot in a ruined urban street, translucent sensor cones in front of it, video game graphics, high detail

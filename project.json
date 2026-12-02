@@ -32,8 +32,8 @@
         {
             "name": "Website pictures",
             "file": "blueprints/website-pictures.json",
-            "published_version": 0,
-            "nodes": 3
+            "published_version": 1,
+            "nodes": 5
         }
     ],
     "blocks": [
