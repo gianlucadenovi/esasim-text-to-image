@@ -5,8 +5,8 @@
     },
     "name": "1 · Image Studio",
     "description": "Segmind Vega, downloaded once onto the machine, turns one prompt into 20 images (seeds 1 to 20), each shown live as it is made.",
-    "published_version": 17,
-    "updated": "2026-12-10 22:01:54",
+    "published_version": 18,
+    "updated": "2026-12-10 22:06:51",
     "graph": {
         "nodes": [
             {
@@ -33,18 +33,18 @@
                 "x": -480,
                 "y": 200,
                 "params": {
-                    "prompt": "A tall white three-blade wind turbine on a rocky sea cliff at sunset, seen from below, a second turbine behind it, dramatic golden sky, cinematic landscape photograph, sharp focus, 8k",
-                    "count": 6,
-                    "model": "SSD-1B · 1.3B · 25 steps (GPU 8 GB)",
+                    "prompt": "Colorful tropical birds perched on a mossy branch, photorealistic, highly detailed",
+                    "count": 4,
+                    "model": "auto (Vega on an NVIDIA GPU, Vega RT on a CPU)",
                     "model_id": "",
                     "quant": "Original (the model's own precision)",
-                    "negative": "broken blades, bent blades, extra blades, four blades, two blades, deformed turbine, warped tower, melted, blurry, low quality, distorted, text, watermark, logo, people, boat, ship",
+                    "negative": "blurry, low quality, distorted, deformed, text, watermark, logo",
                     "variations": "",
-                    "seed": 21,
+                    "seed": 1,
                     "steps": 0,
                     "guidance": 0,
-                    "width": 1344,
-                    "height": 768,
+                    "width": 0,
+                    "height": 0,
                     "accelerator": "auto",
                     "format": "png",
                     "token": ""
