@@ -5,8 +5,8 @@
     },
     "name": "1 · Image Studio",
     "description": "Segmind Vega, downloaded once onto the machine, turns one prompt into 20 images (seeds 1 to 20), each shown live as it is made.",
-    "published_version": 16,
-    "updated": "2026-12-10 21:56:48",
+    "published_version": 17,
+    "updated": "2026-12-10 22:01:54",
     "graph": {
         "nodes": [
             {
@@ -33,14 +33,14 @@
                 "x": -480,
                 "y": 200,
                 "params": {
-                    "prompt": "Offshore wind farm at golden hour, large white three-blade wind turbines standing on a rocky island coast, calm sea, dramatic sunset sky, cinematic landscape photograph, wide angle, sharp focus, 8k, National Geographic",
-                    "count": 8,
+                    "prompt": "A tall white three-blade wind turbine on a rocky sea cliff at sunset, seen from below, a second turbine behind it, dramatic golden sky, cinematic landscape photograph, sharp focus, 8k",
+                    "count": 6,
                     "model": "SSD-1B · 1.3B · 25 steps (GPU 8 GB)",
                     "model_id": "",
                     "quant": "Original (the model's own precision)",
-                    "negative": "broken blades, bent blades, extra blades, four blades, deformed turbine, warped tower, melted, blurry, low quality, distorted, text, watermark, logo, people",
+                    "negative": "broken blades, bent blades, extra blades, four blades, two blades, deformed turbine, warped tower, melted, blurry, low quality, distorted, text, watermark, logo, people, boat, ship",
                     "variations": "",
-                    "seed": 11,
+                    "seed": 21,
                     "steps": 0,
                     "guidance": 0,
                     "width": 1344,
